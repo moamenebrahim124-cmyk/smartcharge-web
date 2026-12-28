@@ -110,7 +110,10 @@
     @media(max-width:950px){.hero-grid,.split,.app-grid{grid-template-columns:1fr}.hero{padding-top:60px}.hero-visual{max-width:760px;width:100%;margin:15px auto 0}.product-frame{min-height:530px}.feature-grid{grid-template-columns:repeat(2,1fr)}.architecture,.roadmap{grid-template-columns:repeat(2,1fr)}.trust-grid{grid-template-columns:repeat(2,1fr)}.twin-body{grid-template-columns:1fr}.twin-data{border-left:0;border-top:1px solid var(--line)}.phone-stage{max-width:650px;width:100%;margin:auto}.app-copy{order:-1}}
     @media(max-width:680px){.wrap{width:min(var(--max),calc(100% - 34px))}.nav{height:68px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:15px 22px 22px;background:#0b100d;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:12px 4px;border-bottom:1px solid #ffffff0d}.nav-cta{display:none}.hero{min-height:auto;padding:65px 0 55px}.hero h1{font-size:clamp(3.1rem,15vw,5rem)}.product-frame{min-height:430px;border-radius:20px}.visual-caption{left:15px;right:15px;bottom:15px}.visual-index{display:none}.section{padding:82px 0}.feature-grid{grid-template-columns:1fr}.feature{min-height:0;padding:22px}.architecture,.roadmap{grid-template-columns:1fr}.trust-grid{gap:18px 10px}.trust-item{font-size:.72rem}.twin-head{padding:18px;align-items:flex-start;flex-direction:column}.twin-data{padding:20px}.twin-device{min-height:330px}.metric-grid{gap:8px}.metric{padding:13px}.phone-stage{min-height:400px;padding:20px;gap:10px}.phone{width:46%;padding:6px;border-radius:23px}.phone img{height:285px;border-radius:17px}.team{display:block}.footer-row{align-items:flex-start;flex-direction:column}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-  </style>
+  .visual-card img[src*="energy-management"]{height:auto;min-height:0;object-fit:contain}
+.visual-card:has(img[src*="energy-management"]){min-height:0;align-self:center}
+.sim-shots{display:grid;gap:18px;margin-top:22px}.sim-shots figure{margin:0}.sim-shots img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}.sim-shots a{display:block}.sim-shots figcaption{font-size:.8rem;opacity:.7;margin-top:6px}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -206,6 +209,10 @@
         </div>
       </div>
     </div>
+<div class="sim-shots">
+<figure><a href="assets/sim-system.jpg" target="_blank" rel="noopener" aria-label="Open the system concept render at full size"><img src="assets/sim-system.jpg" alt="Concept render of a wallbox between breakers and an electric car" loading="lazy" width="1600" height="900"></a><figcaption>System concept render, not a photograph of the prototype. Tap the image to open it full size.</figcaption></figure>
+<figure><a href="assets/sim-dashboard.jpg" target="_blank" rel="noopener" aria-label="Open the simulator dashboard concept at full size"><img src="assets/sim-dashboard.jpg" alt="Concept design of a charging simulator dashboard" loading="lazy" width="1600" height="733"></a><figcaption>Simulator concept design. All values are illustrative, not measured, and are not prototype ratings. Tap the image to open it full size.</figcaption></figure>
+</div>
     <div class="split" style="margin-top:35px">
       <div class="visual-card reveal"><img src="assets/digital-twin-visual.jpg" alt="SMARTCHARGE Digital Twin visualization from the original project film" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')"><div class="media-fallback"><div><div class="eyebrow">Digital Twin</div><h3>Virtual scenarios for informed planning.</h3><p>Original project visualization unavailable until the assets folder is supplied.</p></div></div></div>
       <div class="section-intro reveal"><div class="eyebrow">Scenario planning</div><h2>Understand the state. Not just the number.</h2><p>The project Digital Twin supports what-if planning in simulation. The website's interactive panel is intentionally labeled as illustrative and does not claim to reproduce live hardware telemetry.</p></div>
