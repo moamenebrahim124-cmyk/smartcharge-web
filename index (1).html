@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b09">
+  <title>SMARTCHARGE — Intelligent AC EV Charging</title>
+  <meta name="description" content="SMARTCHARGE is an intelligent AC EV charging platform in prototype development, combining RFID access, energy awareness, edge intelligence and a connected experience.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SMARTCHARGE — Intelligent AC EV Charging">
+  <meta property="og:description" content="Powering the next generation of intelligent electric mobility.">
+  <meta property="og:image" content="https://smartcharge-website-vercel.vercel.app/assets/wallbox-visual.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SMARTCHARGE — Intelligent AC EV Charging">
+  <meta name="twitter:description" content="Powering the next generation of intelligent electric mobility.">
+  <meta name="twitter:image" content="https://smartcharge-website-vercel.vercel.app/assets/wallbox-visual.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23080b09'/%3E%3Cpath d='M23 4 10 23h9l-2 13 13-20h-9z' fill='%23b8ff54'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://smartcharge-website-vercel.vercel.app" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#080b09;--bg2:#0d120f;--panel:#111813;--line:#263229;--muted:#a2ada5;--white:#f4f7f3;--green:#b8ff54;--green2:#74d82e;--max:1240px;--radius:22px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--bg);color:var(--white);font:400 16px/1.65 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 78% 8%,rgba(105,174,56,.10),transparent 35%),radial-gradient(ellipse at 4% 54%,rgba(43,83,53,.12),transparent 35%)}
+    a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--green);font-size:.72rem;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:23px;height:1px;background:currentColor}
+    h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:Manrope,"DM Sans",sans-serif;letter-spacing:-.045em}
+    h1{font-size:clamp(3.4rem,8vw,7.8rem);line-height:.94;font-weight:700;max-width:850px;margin:24px 0}
+    h2{font-size:clamp(2.25rem,5vw,4.6rem);line-height:1.04;font-weight:600;margin:18px 0}
+    h3{font-size:1.22rem;line-height:1.25;font-weight:700;margin-bottom:10px}
+    p{color:var(--muted);max-width:66ch}.section{padding:118px 0;border-top:1px solid rgba(255,255,255,.075);position:relative}
+    .section-intro{max-width:720px;margin-bottom:46px}.section-intro p{font-size:1.08rem}
+    .topbar{position:sticky;top:0;z-index:50;background:rgba(8,11,9,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav{height:78px;display:flex;align-items:center;gap:32px}.brand{display:inline-flex;align-items:center;gap:11px;font:800 1.02rem Manrope,sans-serif;letter-spacing:.13em;white-space:nowrap}
+    .brand-mark{width:29px;height:29px;border:1px solid rgba(184,255,84,.5);border-radius:9px;display:grid;place-items:center;color:var(--green);font-size:17px}
+    .navlinks{display:flex;align-items:center;gap:27px;margin-left:auto}.navlinks a{font-size:.86rem;color:#c0c9c1;transition:color .2s}.navlinks a:hover{color:var(--green)}
+    .nav-cta{border:1px solid rgba(184,255,84,.55);padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:700;color:var(--green)}
+    .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+    .hero{min-height:calc(100svh - 78px);padding:72px 0 68px;display:flex;align-items:center;overflow:hidden;border:0}
+    .hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:28px}
+    .hero-copy{position:relative;z-index:2}.hero h1 span{color:var(--green)}
+    .hero-lede{font-size:clamp(1.02rem,1.5vw,1.2rem);max-width:560px;margin:28px 0 32px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 21px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:.88rem;font-weight:700;transition:transform .2s,border-color .2s,background .2s}
+    .btn:hover{transform:translateY(-2px);border-color:var(--green)}.btn-primary{background:var(--green);border-color:var(--green);color:#10170c}.btn-primary:hover{background:#caff82}
+    .btn .arrow{font-size:1.1rem}.hero-note{display:flex;gap:12px;align-items:center;margin-top:36px;font-size:.76rem;color:#8d9a90}.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
+    .hero-visual{min-width:0;position:relative}.hero-visual:before{content:"";position:absolute;inset:12% 5%;border-radius:50%;background:rgba(125,209,70,.15);filter:blur(75px)}
+    .product-frame{position:relative;min-height:590px;border:1px solid rgba(255,255,255,.1);border-radius:30px;overflow:hidden;background:linear-gradient(145deg,#1c2620,#0b100d 58%,#121b14);box-shadow:0 35px 100px rgba(0,0,0,.45)}
+    .product-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.09),transparent 25%,transparent 72%,rgba(184,255,84,.06));pointer-events:none}
+    .product-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+    .product-frame:hover img{transform:scale(1.035)}
+    .media-fallback{position:absolute;inset:0;display:none;place-items:center;padding:35px;text-align:center;background:radial-gradient(ellipse at 50% 38%,#293b2b,#0b100d 68%)}
+    .media-fallback.show{display:grid}.fallback-unit{width:190px;height:335px;border-radius:25px;border:2px solid #536253;background:linear-gradient(110deg,#27312c,#0b0f0d 35%,#202a24);box-shadow:20px 24px 50px #0009,inset 0 0 0 5px #111a14;position:relative}
+    .fallback-unit:before{content:"SMARTCHARGE";position:absolute;top:30px;left:0;right:0;font:700 10px Manrope;letter-spacing:2px;color:#dce8dc}
+    .fallback-unit:after{content:"";position:absolute;left:18px;right:18px;top:70px;height:72px;border:1px solid #4c6049;border-radius:8px;background:linear-gradient(145deg,#17251a,#0b120c)}
+    .fallback-led{position:absolute;top:158px;left:50%;width:45px;height:3px;transform:translateX(-50%);background:var(--green);box-shadow:0 0 18px var(--green)}
+    .fallback-cable{position:absolute;right:-65px;top:145px;width:95px;height:190px;border:9px solid #202923;border-left:0;border-radius:0 65px 65px 0}
+    .fallback-copy{max-width:330px;margin:26px auto 0;color:#aeb9af;font-size:.82rem}
+    .visual-caption{position:absolute;bottom:22px;left:24px;right:24px;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:20px;font-size:.72rem;color:#d2dcd2}
+    .visual-caption strong{display:block;font:700 .9rem Manrope;color:white}.visual-caption span{color:#bdc9bd}
+    .visual-index{border:1px solid #ffffff55;border-radius:999px;padding:7px 12px;white-space:nowrap}
+    .trust-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0c110e}
+    .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:25px 0;gap:20px}
+    .trust-item{display:flex;align-items:center;gap:12px;color:#c2ccc3;font-size:.8rem}.trust-item b{color:var(--green);font:700 .78rem Manrope;letter-spacing:.04em}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.visual-card{min-height:420px;border-radius:var(--radius);overflow:hidden;position:relative;border:1px solid var(--line);background:linear-gradient(140deg,#18231b,#0b100d)}
+    .visual-card img{width:100%;height:100%;min-height:420px;object-fit:cover}.visual-card .media-fallback{position:absolute}
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+    .feature{background:var(--bg2);padding:27px 25px;min-height:205px;transition:background .2s}.feature:hover{background:#141e16}
+    .feature-num{font:700 .72rem Manrope;color:var(--green);letter-spacing:.12em;margin-bottom:25px}.feature p{font-size:.88rem;margin-bottom:0}
+    .architecture{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:35px}
+    .arch-step{padding:23px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,#121a14,#0a0e0b)}
+    .arch-step .num{color:var(--green);font:700 .74rem Manrope}.arch-step h3{margin:17px 0 8px}.arch-step p{font-size:.82rem;margin:0}
+    .twin-shell{border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#121a14,#090d0a);overflow:hidden}
+    .twin-head{padding:23px 27px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .twin-head h3{margin:0}.sim-label{font-size:.68rem;color:var(--green);border:1px solid #6b9e4555;border-radius:999px;padding:6px 10px;letter-spacing:.1em;text-transform:uppercase}
+    .twin-body{display:grid;grid-template-columns:.9fr 1.1fr;min-height:410px}
+    .twin-device{display:grid;place-items:center;padding:35px;background:radial-gradient(ellipse at center,#263a27 0%,#101810 48%,#0b100d 76%);position:relative}
+    .device-illustration{width:145px;height:250px;border-radius:19px;background:linear-gradient(105deg,#313a34,#101512 38%,#29332c);border:2px solid #61705f;box-shadow:18px 24px 50px #000b;position:relative}
+    .device-illustration:before{content:"SMARTCHARGE";position:absolute;top:21px;left:0;right:0;text-align:center;font:700 8px Manrope;letter-spacing:1.5px}
+    .device-screen{position:absolute;top:55px;left:15px;right:15px;height:60px;border-radius:5px;background:#09110b;border:1px solid #53664b;display:grid;place-items:center;color:var(--green);font:600 10px Manrope}
+    .device-led{position:absolute;top:132px;left:50%;width:30px;height:3px;transform:translateX(-50%);background:var(--green);box-shadow:0 0 15px var(--green)}
+    .energy-pulse{position:absolute;left:calc(50% + 78px);top:50%;width:72px;height:2px;background:var(--green);opacity:.8;transform-origin:left;animation:pulse 1.5s ease-in-out infinite}
+    .energy-pulse:after{content:"";position:absolute;right:0;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
+    @keyframes pulse{0%,100%{transform:scaleX(.3);opacity:.25}50%{transform:scaleX(1);opacity:1}}
+    .twin-data{padding:30px;border-left:1px solid var(--line)}.scenario-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+    .tab{background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:.78rem;cursor:pointer;color:#aeb9af}
+    .tab[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#10170c;font-weight:700}
+    .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{border:1px solid var(--line);border-radius:14px;padding:17px;background:#0c120e}
+    .metric small{display:block;color:#8d9a90;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em}.metric strong{display:block;font:700 clamp(1.25rem,2.4vw,2rem) Manrope;margin-top:8px;color:white}
+    .metric strong.accent{color:var(--green)}.twin-message{margin:20px 0 0;font-size:.85rem}
+    .disclaimer{font-size:.74rem;color:#87938a;border-left:2px solid var(--green);padding-left:13px;margin-top:22px}
+    .app-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center}
+    .phone-stage{display:flex;justify-content:center;gap:16px;align-items:center;min-height:500px;background:radial-gradient(ellipse at center,#243625,#0a0e0b 68%);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+    .phone{width:min(43%,205px);padding:8px;border-radius:30px;border:1px solid #647166;background:#090d0a;box-shadow:0 25px 60px #0009;transform:rotate(-5deg)}
+    .phone:nth-child(2){transform:translateY(-25px) rotate(5deg)}.phone img{width:100%;height:340px;object-fit:cover;border-radius:22px;background:#172019}
+    .phone-caption{font-size:.68rem;color:#98a49a;text-align:center;padding:10px 2px 4px}
+    .asset-fallback{display:none;min-height:180px;padding:18px;place-items:center;text-align:center;color:#aab6ab;background:radial-gradient(ellipse at center,#1a2a1c,#0a0f0b 72%);font-size:.76rem;line-height:1.5}.asset-fallback.show{display:grid}.phone .asset-fallback{height:285px;min-height:285px;border-radius:17px;padding:12px}.asset-fallback strong{display:block;color:#dce8dc;font:700 .72rem Manrope;letter-spacing:.1em;margin-bottom:8px}
+    .app-copy-list{display:grid;gap:18px;margin-top:30px}.app-point{display:grid;grid-template-columns:35px 1fr;gap:15px}.app-point .icon{width:34px;height:34px;border:1px solid #53713d;border-radius:10px;display:grid;place-items:center;color:var(--green);font-size:.8rem}.app-point p{font-size:.87rem;margin:4px 0 0}
+    .video-wrap{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#030504;box-shadow:0 25px 70px #0007}
+    video{display:block;width:100%;max-height:720px;aspect-ratio:16/9;object-fit:contain;background:#030504}
+    .video-fallback{display:none;padding:30px;color:#b5c0b7;text-align:center;font-size:.9rem}.video-fallback.show{display:block}
+    .roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.roadmap-item{padding:25px;border:1px solid var(--line);border-radius:17px;background:#0d130f}.roadmap-item .phase{font:700 .7rem Manrope;color:var(--green);letter-spacing:.12em}.roadmap-item h3{margin:16px 0 8px}.roadmap-item p{font-size:.83rem}
+    .status{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:#aab5ac;font-size:.66rem;margin-bottom:14px}
+    .team{display:flex;justify-content:space-between;gap:30px;align-items:end}.team-copy{max-width:780px}.team-names{font-size:1rem;color:#d8e0d8;line-height:2}
+    footer{padding:35px 0;border-top:1px solid var(--line);color:#859188;font-size:.78rem}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+    :focus-visible{outline:2px solid var(--green);outline-offset:4px}
+    @media(max-width:950px){.hero-grid,.split,.app-grid{grid-template-columns:1fr}.hero{padding-top:60px}.hero-visual{max-width:760px;width:100%;margin:15px auto 0}.product-frame{min-height:530px}.feature-grid{grid-template-columns:repeat(2,1fr)}.architecture,.roadmap{grid-template-columns:repeat(2,1fr)}.trust-grid{grid-template-columns:repeat(2,1fr)}.twin-body{grid-template-columns:1fr}.twin-data{border-left:0;border-top:1px solid var(--line)}.phone-stage{max-width:650px;width:100%;margin:auto}.app-copy{order:-1}}
+    @media(max-width:680px){.wrap{width:min(var(--max),calc(100% - 34px))}.nav{height:68px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:15px 22px 22px;background:#0b100d;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:12px 4px;border-bottom:1px solid #ffffff0d}.nav-cta{display:none}.hero{min-height:auto;padding:65px 0 55px}.hero h1{font-size:clamp(3.1rem,15vw,5rem)}.product-frame{min-height:430px;border-radius:20px}.visual-caption{left:15px;right:15px;bottom:15px}.visual-index{display:none}.section{padding:82px 0}.feature-grid{grid-template-columns:1fr}.feature{min-height:0;padding:22px}.architecture,.roadmap{grid-template-columns:1fr}.trust-grid{gap:18px 10px}.trust-item{font-size:.72rem}.twin-head{padding:18px;align-items:flex-start;flex-direction:column}.twin-data{padding:20px}.twin-device{min-height:330px}.metric-grid{gap:8px}.metric{padding:13px}.phone-stage{min-height:400px;padding:20px;gap:10px}.phone{width:46%;padding:6px;border-radius:23px}.phone img{height:285px;border-radius:17px}.team{display:block}.footer-row{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav wrap" aria-label="Main navigation">
+    <a class="brand" href="#top" aria-label="SMARTCHARGE home"><span class="brand-mark">↯</span> SMARTCHARGE</a>
+    <button class="menu-btn" id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#platform">Platform</a><a href="#technology">Technology</a><a href="#twin">Digital Twin</a><a href="#app">Mobile app</a><a href="#demo">Film</a><a href="#roadmap">Roadmap</a>
+    </div>
+    <a class="nav-cta" href="#technology">Explore the platform ↗</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Intelligent AC EV charging</div>
+        <h1>Intelligent AC EV Charging. <span>Reimagined.</span></h1>
+        <p class="hero-lede">Powering the next generation of intelligent electric mobility. Meet SMARTCHARGE: intelligent access, energy awareness and connected insight in one evolving AC charging platform.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#technology">Explore the technology <span class="arrow">↗</span></a>
+          <a class="btn" href="#twin">Experience the Digital Twin <span class="arrow">↗</span></a>
+        </div>
+        <div class="hero-note"><span class="status-dot"></span> Prototype development · Evidence-led engineering</div>
+      </div>
+      <div class="hero-visual">
+        <div class="product-frame">
+          <img src="assets/wallbox-visual.jpg" alt="SMARTCHARGE wallbox product visualization from the original project film" fetchpriority="high" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
+          <div class="media-fallback" aria-label="SMARTCHARGE product image unavailable">
+            <div><div class="fallback-unit"><span class="fallback-led"></span><span class="fallback-cable"></span></div><p class="fallback-copy">ILLUSTRATIVE FALLBACK · Not a product photograph. The original SMARTCHARGE visual loads when the project media host is reachable.</p></div>
+          </div>
+          <div class="visual-caption"><div><strong>SMARTCHARGE / AC PLATFORM</strong><span>Original project product visualization</span></div><span class="visual-index">01 — PRODUCT</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="trust-strip"><div class="wrap trust-grid">
+    <div class="trust-item"><b>01</b> RFID-based access</div><div class="trust-item"><b>02</b> Energy awareness</div><div class="trust-item"><b>03</b> Edge intelligence</div><div class="trust-item"><b>04</b> Connected experience</div>
+  </div></div>
+
+  <section class="section" id="platform"><div class="wrap">
+    <div class="section-intro reveal"><div class="eyebrow">The platform</div><h2>More than a charger.<br> An intelligent energy platform.</h2><p>Designed around a practical challenge: making charging access, energy use and session information easier to understand. The current system is an academic prototype with capabilities at different stages of validation.</p></div>
+    <div class="feature-grid reveal">
+      <article class="feature"><div class="feature-num">01 / ACCESS</div><h3>RFID authentication</h3><p>Card-based user identification using the RC522 reader, tested with real cards.</p></article>
+      <article class="feature"><div class="feature-num">02 / ENERGY</div><h3>Electrical monitoring</h3><p>Voltage sensing is calibrated. Current, power and energy measurement code still awaits calibration.</p></article>
+      <article class="feature"><div class="feature-num">03 / INTELLIGENCE</div><h3>AI-assisted insights</h3><p>Edge anomaly detection provides advisory flags. It does not control the protection or relay path.</p></article>
+      <article class="feature"><div class="feature-num">04 / EXPERIENCE</div><h3>Connected mobile app</h3><p>Flutter experience for charging control, sessions and cost, with sample data in the showcased screens.</p></article>
+      <article class="feature"><div class="feature-num">05 / SIMULATION</div><h3>Digital Twin</h3><p>Explore what-if charging scenarios in a virtual representation, separate from physical hardware telemetry.</p></article>
+      <article class="feature"><div class="feature-num">06 / AWARENESS</div><h3>Tariff awareness</h3><p>Cost and tariff concepts are presented as planning tools. Displayed tariff values are not verified.</p></article>
+      <article class="feature"><div class="feature-num">07 / ASSISTANCE</div><h3>Gemini assistant</h3><p>Assistant integration with strict output validation and offline fallback; actions are restricted to the simulator.</p></article>
+      <article class="feature"><div class="feature-num">08 / MANAGEMENT</div><h3>Load management</h3><p>Demonstrated in simulation. Real operation requires validated sensing and system-level testing.</p></article>
+    </div>
+  </div></section>
+
+  <section class="section" id="technology"><div class="wrap">
+    <div class="split">
+      <div class="section-intro reveal"><div class="eyebrow">Engineering architecture</div><h2>Designed as a connected system.</h2><p>SMARTCHARGE brings sensing, local control, software intelligence and a mobile experience into one architecture. Each layer has a defined role, with clear boundaries between demonstrated hardware and simulated capabilities.</p>
+        <div class="architecture">
+          <article class="arch-step"><span class="num">LAYER 01</span><h3>Sense</h3><p>ZMPT101B voltage sensing, SCT-013-100 current sensing and RC522 RFID.</p></article>
+          <article class="arch-step"><span class="num">LAYER 02</span><h3>Decide</h3><p>ESP32 local logic and TFT status. Relay drives the contactor coil only.</p></article>
+          <article class="arch-step"><span class="num">LAYER 03</span><h3>Connect</h3><p>Cloud backend, Flutter app, assistant and simulator experience.</p></article>
+          <article class="arch-step"><span class="num">LAYER 04</span><h3>Understand</h3><p>Advisory anomaly detection, session information and scenario planning.</p></article>
+        </div>
+      </div>
+      <div class="visual-card reveal">
+        <img src="assets/energy-management-visual.jpg" alt="SMARTCHARGE energy management visualization from the original project film" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
+        <div class="media-fallback"><div><div class="eyebrow">Energy intelligence</div><h3>From electrical signals to useful context.</h3><p>Original project visualization unavailable until the assets folder is supplied.</p></div></div>
+      </div>
+    </div>
+    <p class="disclaimer">Engineering status: the contactor has not yet switched a load. Current measurement awaits calibration, and no EV has been charged. The prototype is not certified equipment or authorization for mains or vehicle use.</p>
+  </div></section>
+
+  <section class="section" id="twin"><div class="wrap">
+    <div class="section-intro reveal"><div class="eyebrow">Interactive experience</div><h2>Explore the system.<br>Before the hardware.</h2><p>Switch between illustrative scenarios to understand the interface concept. This browser experience is a demonstration only; it is not connected to the prototype or its project Digital Twin.</p></div>
+    <div class="twin-shell reveal">
+      <div class="twin-head"><h3>SMARTCHARGE / System simulator</h3><span class="sim-label">Illustrative simulation · Not live</span></div>
+      <div class="twin-body">
+        <div class="twin-device"><div class="device-illustration"><div class="device-screen" id="device-screen">STANDBY</div><span class="device-led"></span></div><div class="energy-pulse" id="energy-pulse" hidden></div></div>
+        <div class="twin-data">
+          <div class="scenario-tabs" role="group" aria-label="Choose simulated system scenario">
+            <button class="tab" type="button" data-state="idle" aria-pressed="true">Standby</button>
+            <button class="tab" type="button" data-state="charging" aria-pressed="false">Charging</button>
+            <button class="tab" type="button" data-state="fault" aria-pressed="false">Alert scenario</button>
+          </div>
+          <div class="metric-grid">
+            <div class="metric"><small>Power · simulated</small><strong class="accent" id="sim-power">—</strong></div>
+            <div class="metric"><small>Session · simulated</small><strong id="sim-session">—</strong></div>
+            <div class="metric"><small>Access state</small><strong id="sim-access">Waiting</strong></div>
+            <div class="metric"><small>System state</small><strong id="sim-status">Standby</strong></div>
+          </div>
+          <p class="twin-message" id="sim-message" aria-live="polite">System is waiting for an authorized card in this illustrative scenario.</p>
+          <p class="disclaimer">All displayed states are predefined simulation examples. No measurement is being read from an ESP32, sensor, charger or vehicle.</p>
+        </div>
+      </div>
+    </div>
+    <div class="split" style="margin-top:35px">
+      <div class="visual-card reveal"><img src="assets/digital-twin-visual.jpg" alt="SMARTCHARGE Digital Twin visualization from the original project film" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')"><div class="media-fallback"><div><div class="eyebrow">Digital Twin</div><h3>Virtual scenarios for informed planning.</h3><p>Original project visualization unavailable until the assets folder is supplied.</p></div></div></div>
+      <div class="section-intro reveal"><div class="eyebrow">Scenario planning</div><h2>Understand the state. Not just the number.</h2><p>The project Digital Twin supports what-if planning in simulation. The website's interactive panel is intentionally labeled as illustrative and does not claim to reproduce live hardware telemetry.</p></div>
+    </div>
+  </div></section>
+
+  <section class="section" id="app"><div class="wrap app-grid">
+    <div class="phone-stage reveal">
+      <div class="phone"><img src="assets/app-cost.jpg" alt="SMARTCHARGE Flutter app cost screen showing sample data" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')"><div class="asset-fallback"><div><strong>APP SCREEN / COST</strong>Original screenshot unavailable in this preview. No replacement UI or data is fabricated.</div></div><div class="phone-caption">SESSION COST / SAMPLE</div></div>
+      <div class="phone"><img src="assets/app-tariff.jpg" alt="SMARTCHARGE Flutter app tariff editor screen" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')"><div class="asset-fallback"><div><strong>APP SCREEN / TARIFF</strong>Original screenshot unavailable in this preview. No replacement UI or data is fabricated.</div></div><div class="phone-caption">TARIFF / TEST RENDER</div></div>
+    </div>
+    <div class="app-copy reveal"><div class="eyebrow">Connected mobile experience</div><h2>Your charging information, in one place.</h2><p>The existing Flutter application brings charging control, session records and cost concepts into an Arabic and English experience. The supplied screens use sample data; tariff values are not verified.</p>
+      <div class="app-copy-list">
+        <div class="app-point"><span class="icon">01</span><div><h3>Charging and sessions</h3><p>Explore the app's charging-control and session-record experience.</p></div></div>
+        <div class="app-point"><span class="icon">02</span><div><h3>Cost awareness</h3><p>Review sample session-cost information without presenting it as a verified bill.</p></div></div>
+        <div class="app-point"><span class="icon">03</span><div><h3>Tariff interface</h3><p>See the editable tariff concept; values shown in test renders are not validated.</p></div></div>
+      </div>
+      <p class="disclaimer">The visuals in this section are the original project app screenshots, not newly invented interface screens.</p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:26px"><div class="visual-card reveal" style="min-height:240px;max-height:380px"><img src="assets/app-bracket.jpg" alt="SMARTCHARGE mobile app next tariff bracket screen with sample data" loading="lazy" style="min-height:240px;object-fit:contain;background:#0c120e" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')"><div class="media-fallback"><div><h3>Tariff bracket preview</h3><p>Original supplied application preview.</p></div></div></div></div>
+  </section>
+
+  <section class="section" id="demo"><div class="wrap">
+    <div class="section-intro reveal"><div class="eyebrow">Project film</div><h2>See the SMARTCHARGE vision.</h2><p>The original project film brings together product visualizations and simulated interface content.</p></div>
+    <div class="video-wrap reveal">
+      <video id="project-video" controls playsinline preload="metadata" poster="assets/wallbox-visual.jpg">
+        <source src="assets/smartcharge-demo.mp4" type="video/mp4">
+        Your browser does not support the project video.
+      </video>
+      <div class="video-fallback" id="video-fallback">The original project film could not be loaded in this browser session. <a href="https://smartcharge-website-vercel.vercel.app/assets/smartcharge-demo.mp4" target="_blank" rel="noopener noreferrer" style="color:var(--green);text-decoration:underline">Open the original video file</a>.</div>
+    </div>
+    <p class="disclaimer">Playback uses the original project video path. The film includes visualizations and simulated interface content.</p>
+  </div></section>
+
+  <section class="section" id="roadmap"><div class="wrap">
+    <div class="section-intro reveal"><div class="eyebrow">Development roadmap</div><h2>Ambition, backed by evidence.</h2><p>A credible product journey makes clear what has been demonstrated, what is still being developed and what remains a future engineering target.</p></div>
+    <div class="roadmap reveal">
+      <article class="roadmap-item"><span class="phase">PHASE 01</span><h3>Prototype foundation</h3><span class="status">Partly demonstrated</span><p>RFID access, TFT status, voltage calibration and remote relay operation tested with no load.</p></article>
+      <article class="roadmap-item"><span class="phase">PHASE 02</span><h3>Connected intelligence</h3><span class="status">Software built / validation ongoing</span><p>Flutter app, cloud backend, advisory Edge AI and assistant integration.</p></article>
+      <article class="roadmap-item"><span class="phase">PHASE 03</span><h3>Charging validation</h3><span class="status">Future engineering target</span><p>Control Pilot implementation, IEC 61851-aligned engineering, load testing and safety assessment.</p></article>
+      <article class="roadmap-item"><span class="phase">PHASE 04</span><h3>Energy ecosystem</h3><span class="status">Concept</span><p>Vehicle state-of-charge integration, scheduling, multi-charger coordination and broader energy management.</p></article>
+    </div>
+    <p class="disclaimer">No IEC, CE or other certification is claimed. Any future certification, conformity assessment and deployment approval would require the applicable engineering work, independent testing and documentation. No EV has yet been charged with this prototype.</p>
+  </div></section>
+
+  <section class="section"><div class="wrap team">
+    <div class="team-copy reveal"><div class="eyebrow">The people behind the project</div><h2>Built by engineers who see charging differently.</h2><p class="team-names">Eng. Mahmoud Nasser · Eng. Donia Elmasry · Eng. Rahma Elgabbas · Eng. Raheem Elshamy · Eng. Moamen Ibrahim</p><p>Supervised by Assoc. Prof. Dr. Mohammed Adel, Communications and Electronics Engineering.</p></div>
+    <div class="actions reveal"><a class="btn btn-primary" href="https://github.com/moamenebrahim124-cmyk/SMARTCHARGE-Smart-EV-Wallbox" target="_blank" rel="noopener noreferrer">Explore the engineering <span class="arrow">↗</span></a></div>
+  </div></section>
+</main>
+<footer><div class="wrap footer-row"><a class="brand" href="#top"><span class="brand-mark">↯</span> SMARTCHARGE</a><span>Intelligent AC EV Charging · Academic prototype in development</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+(() => {
+  const menu = document.getElementById('menu');
+  const nav = document.getElementById('navlinks');
+  menu.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+  });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+  }));
+
+  const scenarios = {
+    idle: {power:'—',session:'—',access:'Waiting',status:'Standby',screen:'STANDBY',message:'System is waiting for an authorized card in this illustrative scenario.',flow:false},
+    charging: {power:'Illustrative',session:'In progress',access:'Authorized',status:'Simulated',screen:'SIMULATED',message:'This scenario represents a simulated session only. It is not a live charging measurement.',flow:true},
+    fault: {power:'—',session:'Paused',access:'Review',status:'Alert demo',screen:'ATTENTION',message:'Illustrative alert state for interface demonstration. No real fault has been detected.',flow:false}
+  };
+  const twin = document.querySelector('.twin-shell');
+  twin.querySelectorAll('[data-state]').forEach(button => button.addEventListener('click', () => {
+    twin.querySelectorAll('[data-state]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    const s = scenarios[button.dataset.state];
+    document.getElementById('sim-power').textContent = s.power;
+    document.getElementById('sim-session').textContent = s.session;
+    document.getElementById('sim-access').textContent = s.access;
+    document.getElementById('sim-status').textContent = s.status;
+    document.getElementById('device-screen').textContent = s.screen;
+    document.getElementById('sim-message').textContent = s.message;
+    document.getElementById('energy-pulse').hidden = !s.flow;
+  }));
+
+  const video = document.getElementById('project-video');
+  const fallback = document.getElementById('video-fallback');
+  const showVideoFallback = () => fallback.classList.add('show');
+  video.addEventListener('error', showVideoFallback);
+  video.querySelectorAll('source').forEach(source => source.addEventListener('error', showVideoFallback));
+  video.addEventListener('loadedmetadata', () => fallback.classList.remove('show'));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    }), {threshold:.12});
+    revealEls.forEach(el => observer.observe(el));
+  } else revealEls.forEach(el => el.classList.add('visible'));
+})();
+</script>
+</body>
+</html>
