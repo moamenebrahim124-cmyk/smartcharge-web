@@ -7,3 +7,4 @@ for f in wallbox-visual.jpg energy-management-visual.jpg digital-twin-visual.jpg
   if head -c 15 "public/assets/$f" | grep -qi '<!doctype'; then echo "bad asset: $f"; exit 1; fi
 done
 cp sim-system.jpg sim-dashboard.jpg tower-concept.jpg public/assets/
+cp assets/wallbox-hero.jpg public/assets/
