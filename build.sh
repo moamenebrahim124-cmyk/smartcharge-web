@@ -6,4 +6,4 @@ for f in wallbox-visual.jpg energy-management-visual.jpg digital-twin-visual.jpg
   # stop the build if an error page came back instead of media
   if head -c 15 "public/assets/$f" | grep -qi '<!doctype'; then echo "bad asset: $f"; exit 1; fi
 done
-cp sim-system.jpg sim-dashboard.jpg public/assets/
+cp sim-system.jpg sim-dashboard.jpg tower-concept.jpg public/assets/
